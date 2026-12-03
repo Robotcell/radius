@@ -72,6 +72,8 @@ const (
 	APICallback    = "callback"
 	APIChildren    = "children"
 	APILeases      = "leases"
+	// APIAWSPlane binds AWS-plane requests and worker operations to records.
+	APIAWSPlane = "awsPlane"
 )
 
 var (
@@ -113,6 +115,7 @@ var requirements = map[string][]string{
 	APICallback:    {AdapterStore, AdapterCatalog, AdapterWorkCallback, AdapterSubmitter, AdapterRouter},
 	APIChildren:    {AdapterStore, AdapterCatalog, AdapterWorkCallback, AdapterRouter, AdapterDependencies},
 	APILeases:      {AdapterStore},
+	APIAWSPlane:    {AdapterStore, AdapterCatalog},
 }
 
 // RuntimeOptions are the UCP-owned dependencies of the execution APIs. Any
